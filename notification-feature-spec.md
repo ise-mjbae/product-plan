@@ -55,53 +55,7 @@ AI 쏙쏙 서비스에 알림 기능을 도입하여 학습 완료율 향상 및
 
 ## 4. 시스템 구성도
 
-### 4.1 전체 시스템 아키텍처
-
-```mermaid
-graph TB
-    subgraph "Client Layer"
-        A[Mobile App]
-        B[Admin Web]
-    end
-    
-    subgraph "API Layer"
-        C[Learning API]
-        D[Notification API]
-        E[Campaign API]
-    end
-    
-    subgraph "Service Layer"
-        F[Learning Service]
-        G[Notification Service]
-        H[Campaign Service]
-        I[Scheduler Service]
-    end
-    
-    subgraph "External Services"
-        J[Push Notification Service<br/>FCM/APNS]
-    end
-    
-    subgraph "Database"
-        K[(Learning DB)]
-        L[(Notification DB)]
-        M[(Campaign DB)]
-    end
-    
-    A --> C
-    A --> D
-    B --> E
-    C --> F
-    D --> G
-    E --> H
-    F --> K
-    G --> L
-    G --> J
-    H --> M
-    I --> G
-    I --> H
-```
-
-### 4.2 학습 미이수자 알림 플로우
+### 4.1 학습 미이수자 알림 플로우
 
 ```mermaid
 sequenceDiagram
@@ -120,7 +74,7 @@ sequenceDiagram
     System->>User: 해당 학습으로 이동
 ```
 
-### 4.3 공지 캠페인 플로우
+### 4.2 공지 캠페인 플로우
 
 ```mermaid
 sequenceDiagram
