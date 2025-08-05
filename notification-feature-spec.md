@@ -57,47 +57,49 @@ AI 쏙쏙 서비스에 알림 기능을 도입하여 학습 완료율 향상 및
 
 ### 4.1 학습 미이수자 알림 플로우
 
-```mermaid
-sequenceDiagram
-    participant Admin as 관리자
-    participant System as 스케줄러
-    participant DB as 데이터베이스
-    participant Push as 푸시 서비스
-    participant User as 사용자
-    
-    Admin->>DB: 학습 등록 (알림 설정 ON)
-    System->>DB: 매일 미이수자 체크
-    DB-->>System: 마감임박 미이수자 목록
-    System->>Push: 푸시 알림 발송 요청
-    Push->>User: "⏰ 마감이 N일 남은 학습이 있어요!"
-    User->>System: 푸시 알림 클릭
-    System->>User: 해당 학습으로 이동
+```plantuml
+@startuml
+participant "관리자" as Admin
+participant "스케줄러" as System
+participant "데이터베이스" as DB
+participant "푸시 서비스" as Push
+participant "사용자" as User
+
+Admin -> DB: 학습 등록 (알림 설정 ON)
+System -> DB: 매일 미이수자 체크
+DB --> System: 마감임박 미이수자 목록
+System -> Push: 푸시 알림 발송 요청
+Push -> User: "⏰ 마감이 N일 남은 학습이 있어요!"
+User -> System: 푸시 알림 클릭
+System -> User: 해당 학습으로 이동
+@enduml
 ```
 
 ### 4.2 공지 캠페인 플로우
 
-```mermaid
-sequenceDiagram
-    participant Admin as 관리자
-    participant API as Campaign API
-    participant DB as 캠페인 DB
-    participant Scheduler as 스케줄러
-    participant Push as 푸시 서비스
-    participant Users as 사용자들
-    
-    Admin->>API: 캠페인 생성
-    API->>DB: 캠페인 정보 저장
-    API-->>Admin: 예상 수신자 수 표시
-    
-    Scheduler->>DB: 예약된 캠페인 확인
-    DB-->>Scheduler: 발송 대상 캠페인
-    Scheduler->>Push: 푸시 알림 발송
-    Push->>Users: 공지 알림 전송
-    Push-->>Scheduler: 발송 결과
-    Scheduler->>DB: 발송 이력 저장
-    
-    Admin->>API: 캠페인 성과 조회
-    API->>DB: 발송/확인 통계 조회
-    DB-->>API: 통계 데이터
-    API-->>Admin: 성과 리포트 제공
+```plantuml
+@startuml
+participant "관리자" as Admin
+participant "Campaign API" as API
+participant "캠페인 DB" as DB
+participant "스케줄러" as Scheduler
+participant "푸시 서비스" as Push
+participant "사용자들" as Users
+
+Admin -> API: 캠페인 생성
+API -> DB: 캠페인 정보 저장
+API --> Admin: 예상 수신자 수 표시
+
+Scheduler -> DB: 예약된 캠페인 확인
+DB --> Scheduler: 발송 대상 캠페인
+Scheduler -> Push: 푸시 알림 발송
+Push -> Users: 공지 알림 전송
+Push --> Scheduler: 발송 결과
+Scheduler -> DB: 발송 이력 저장
+
+Admin -> API: 캠페인 성과 조회
+API -> DB: 발송/확인 통계 조회
+DB --> API: 통계 데이터
+API --> Admin: 성과 리포트 제공
+@enduml
 ```
