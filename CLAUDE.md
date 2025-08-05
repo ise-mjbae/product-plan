@@ -27,4 +27,6 @@ This is a product planning repository for AI 쏙쏙 service features. Contains m
 ## Development Guidelines
 
 - Always ask user for confirmation before committing file changes
+- Write commit messages in Korean to summarize changes clearly
+- After committing, show git log --oneline to summarize recent commits
 - Each specification document should follow the established structure and formatting standards
